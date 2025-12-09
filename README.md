@@ -127,23 +127,23 @@ int main() {
 ~~~c
 #include <stdio.h>
 
-// Function to find GCD using Euclid's algorithm
-int gcd(int a, int b) {
-    if (b == 0)
-        return a;
-    return gcd(b, a % b);
-}
-
 int main() {
-    int num1, num2;
+    int a, b;
 
     printf("Enter two numbers: ");
-    scanf("%d %d", &num1, &num2);
+    scanf("%d %d", &a, &b);
 
-    printf("GCD of %d and %d is %d\n", num1, num2, gcd(num1, num2));
+    while (b != 0) {
+        int temp = b;
+        b = a % b;
+        a = temp;
+    }
+
+    printf("GCD is %d\n", a);
 
     return 0;
 }
+
 
 ~~~ 
 ## 302 (a) Generate the C program to replace even elements of the array with character ‘F’.    
